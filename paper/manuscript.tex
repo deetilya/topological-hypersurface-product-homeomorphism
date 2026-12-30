@@ -1,0 +1,741 @@
+\ifdefined\XeTeXversion\else\ifdefined\pdfoutput\pdfoutput=1\fi\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage{iftex}
+\usepackage{amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.7in,centering]{geometry}
+\ifXeTeX
+  \usepackage[xetex,hidelinks]{hyperref}
+\else
+  \usepackage[hidelinks]{hyperref}
+\fi
+\hypersetup{pdftitle={A product theorem for nearby nested hypersurfaces},
+  pdfauthor={Raditya Muhyidin Wijaya},
+  pdfsubject={A topological annulus problem in codimension one},
+  pdfkeywords={locally flat embedding, controlled homotopy equivalence,
+  alpha-approximation, product region}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cl}[1]{\overline{#1}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Int}{int}
+\DeclareMathOperator{\pr}{pr}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\title[Nearby nested hypersurfaces]{A product theorem for nearby nested hypersurfaces}
+\author{Raditya Muhyidin Wijaya}
+\date{30 December 2026}
+\thanks{Independent Researcher.
+ORCID \href{https://orcid.org/0009-0000-7625-6596}{0009-0000-7625-6596}.}
+\subjclass[2020]{57N35, 57N40, 57K40}
+\keywords{Hypersurface, bicollar, controlled homotopy equivalence, annulus theorem}
+
+\begin{document}
+\begin{abstract}
+Let a closed connected smooth manifold $N$ be embedded as a bicollared
+hypersurface in Euclidean space. A smooth embedding of $N$ sufficiently
+close to the first embedding in the uniform topology, and lying on its
+bounded side, cuts off a region homeomorphic to $N\times[0,1]$ between
+the two images. We stretch a collar and construct a controlled homotopy
+equivalence relative to both ends. In ambient dimension at least four
+we close the region with an auxiliary cylinder, apply topological
+approximation and recover the region by cutting through a fixed part of
+that cylinder. This includes dimension four with no restriction on the
+fundamental group. In dimensions at least five a stronger short-fiber
+product theorem is already known.
+\end{abstract}
+\maketitle
+
+\section{The product question}
+
+Write $I=[0,1]$ and $m=n+1\ge 2$. Let $N$ be a closed connected smooth
+$n$-manifold. Fix a homeomorphism
+\[
+ C:N\times(-2,2)\longrightarrow \mathcal C\subset\R^m
+ \quad\text{onto an open set},\qquad f(x)=C(x,0).
+\]
+The outer embedding $f$ can be purely topological. A bicollar defined
+on an open neighborhood of $N\times[-1,1]$ suffices, since by compactness
+one can restrict it and rescale the parameter outside this slab.
+Write $U$ for the bounded component of $\R^m\setminus f(N)$.
+
+\begin{theorem}\label{thm:region}
+There exists $0<\varepsilon<1$ such that every smooth embedding
+$g:N\to\R^m$ satisfying
+\begin{equation}\label{eq:hyp}
+ g(N)\subset U\cap C\bigl(N\times(-\varepsilon,\varepsilon)\bigr),
+ \qquad \max_{x\in N}|g(x)-f(x)|<\varepsilon
+\end{equation}
+has the following property. If $V$ is the bounded component of
+$\R^m\setminus g(N)$, then
+\[
+                  \cl U\setminus V\ \cong\ N\times I .
+\]
+The same conclusion holds for a locally flat topological embedding $g$.
+\end{theorem}
+
+The homeomorphism is topological. The two boundary components can be
+assigned to the two ends in either order. The tolerance can also be
+chosen for the uniform bound and the condition $g(N)\subset U$ alone.
+Indeed, after fixing $\varepsilon$ in Theorem~\ref{thm:region}, the open
+subcollar there contains a uniform metric neighborhood of the compact
+set $f(N)$. Decreasing the distance tolerance puts the image in that
+subcollar. Thus no convention about the metric width of a small collar
+affects the answer. The distance in \eqref{eq:hyp} compares corresponding
+points, so it carries more information than the Hausdorff distance
+between images.
+
+This answers Question~3 of Samples~\cite{MO}, interpreting the requested
+product as a homeomorphism. It also applies to the version in~\cite{MSE}
+without assuming in advance that the two embeddings are equivalent.
+
+
+Kohan suggested using a small-map theorem of Ferry in a related
+discussion~\cite{Near}. We use approximation of controlled homotopy
+equivalences. No extension of a prescribed isotopy is asserted.
+In particular, we never substitute local flatness of each slice for
+the family hypothesis of \cite[Corollary~1.4]{EK}.
+
+\subsection*{Prior work and proof strategy}
+For $m\ge5$ a stronger statement is available. Daverman and
+Venema~\cite[Theorem~7.3.11 and notes on p.~366]{DV} give a product with
+prescribed ends and arbitrarily short fibers, crediting this approach
+to Seebeck. Take the abstract PL manifold $f(N)$ with the structure
+transported from $N$, topologically embedded and two-sided in $\R^m$.
+The two maps are the inclusion and $gf^{-1}$. Their images are disjoint.
+The interior of the resulting product is a complementary component
+by invariance of domain and compactness. The component whose closure
+meets both hypersurfaces is precisely the intervening one, as will also
+follow from the connectedness argument below.
+
+Our argument for $m\ge4$ keeps the \emph{target} fixed while the
+geometry of the inner embedding varies.
+The projection of that embedding to $N$ can fold. Instead of inverting
+this projection, we extend small displacements on two closed subsets
+of a standard cylinder. One of the extensions provides a small
+retraction onto the region. The second supplies an inverse with the
+correct boundary values. The two homotopies then survive gluing to a
+closed target. Dimensions two and three are treated separately by
+classical surface arguments.
+\section{Separation and containment}
+
+\subsection*{The two sides}
+We recall the separation argument to specify exactly which region will
+be studied. For either image $L$, local flatness means that each point
+has a neighborhood pair modeled on an open box and its central
+hyperplane. For $f$ this follows from $C$. For smooth $g$ one flattens
+a patch by the immersion theorem and then excludes the compact image of
+the complement of a smaller source patch.
+
+Alexander duality in the one-point compactification gives
+\[
+ \widetilde H_0(S^m\setminus L;\Z)\ \cong\ H^{m-1}(L;\Z)\ \cong\ \Z .
+\]
+Indeed $L$ is compact and locally contractible. It is orientable
+since $H_{m-2}(L;\Z)$ is torsion-free for such a subset of $\R^m$,
+whereas a nonorientable closed connected $(m-1)$-manifold has
+two-torsion in that group. The last isomorphism is Poincar\'e duality
+\cite[Corollaries 3.28, 3.45--3.46 and Theorem 3.30]{Hatcher}.
+The complement is locally path connected. Removing infinity does not
+disconnect its component, since a punctured coordinate ball about
+infinity is connected for $m\ge2$. Thus there are two components in
+$\R^m$, exactly one unbounded because the exterior of a large ball is
+connected. For $m=1$ a closed connected zero-manifold is a point
+and there would be no bounded side.
+
+Each complementary component is open and relatively closed in the
+complement, with nonempty frontier contained in $L$. At a frontier point
+the component meets and hence contains one of the two connected local
+half-boxes. The entire intervening patch of $L$ is then in the frontier.
+Thus the frontier is both open and closed in $L$, hence equals $L$.
+The two components occupy distinct half-boxes. In particular the closures
+of the bounded sides are compact manifolds with the given boundaries.
+Brown's collar theorems \cite[Theorems 2 and 3]{BrownCollar} give
+collars on both sides.
+
+\subsection*{Quantifiers and coordinates}
+Reverse the sign of height if needed. Connectedness of each half of the
+bicollar then puts the entire positive half in $U$. Suppose the theorem
+fails, allowing locally flat inner embeddings. Take counterexamples
+$g_j,V_j$ for $\varepsilon_j=1/(j+2)$, $j\ge1$, and write
+\[
+ C^{-1}g_j(x)=(p_j(x),h_j(x)),\qquad 0<h_j(x)<\varepsilon_j .
+\]
+Identify $N$ metrically with $f(N)$, using the restriction of the
+sup norm on $\R^m$. Uniform continuity of $C^{-1}$ on the compact
+unit slab gives $p_j\to\id_N$ uniformly. The map
+$\rho=\pr_N C^{-1}$, with values in this realization of $N$, is a
+neighborhood retraction. For large $j$ the segments from $x$ to $p_j(x)$
+lie in its domain, so
+\begin{equation}\label{eq:little}
+ p_{j,t}(x)=\rho\big((1-t)x+t p_j(x)\big),\qquad 0\le t\le1,
+\end{equation}
+is a homotopy from the identity to $p_j$.
+
+\subsection*{A bounded extension fact}
+We use the following metric form of Tietze extension. If $D$ is closed in a
+metric space, every continuous function $D\to[-c,c]$ extends to the
+whole space with the same bound. For $c>0$, the closed subsets
+of $D$ where the value is at most $-c/3$ and at least $c/3$ are
+disjoint. On the whole space use the difference of the distances to
+these sets divided by their sum, scaled by $c/3$. This takes the
+respective values $-c/3$ and $c/3$. If a set is empty use the constant
+for the other set, or zero if both are empty. The remaining error on
+$D$ is at most $2c/3$. Iteration on the error gives a uniformly
+convergent series with norm at most $c$. The case $c=0$ is immediate.
+Applying this coordinatewise preserves sup norm bounds.
+
+\begin{lemma}\label{lem:slab}
+For all sufficiently large $j$,
+\[
+ \cl V_j\subset U,\qquad
+ \cl U\setminus V_j\subset T_j:=C(N\times[0,\varepsilon_j]).
+\]
+In fact the far face $C(N\times\{\varepsilon_j\})$ lies in $V_j$.
+\end{lemma}
+
+\begin{proof}
+Suppress $j$, and denote the unbounded components by $E_f,E_g$.
+Since $g(N)\subset U$, connectedness and unboundedness give
+$E_f\subset E_g$. Relative closedness of $E_g$ off $g(N)$ then puts
+$f(N)$ in $E_g$ as well. This proves $\cl V\subset U$.
+
+Let $q_0=\pr_N C^{-1}$ on $T$. On $g(N)$ prescribe $q(g(x))=x$.
+The Euclidean difference $q-q_0$ there is uniformly small, since
+$q_0g=p$ tends uniformly to the identity. Extend this difference to $T$
+by the bounded extension fact, add it to $q_0$, and apply $\rho$.
+For large $j$ compactness of $N$ guarantees that the result is defined.
+It gives a continuous $q:T\to N$ with $qg=\id_N$.
+
+The far face is connected and misses $g(N)$. If it lay in $E_g$,
+both faces of $T$ would miss $V$. Yet $V$ meets $\Int T$ since
+$g(N)\subset\Int T$ is its frontier. Connectedness would force
+$V\subset\Int T$, hence $\cl V\subset T$. Now $gq|_{\cl V}$ would
+retract $\cl V$ onto its boundary. Paste it with the identity on
+$\R^m\setminus V$. On a large closed ball centered at $y\in V$ and
+containing $\cl V$ in its interior, this map fixes the sphere and
+misses $y$. Radial projection from $y$ gives a forbidden retraction
+of the ball onto its sphere \cite[Corollary~2.15]{Hatcher}.
+
+Thus the far face lies in $V$. The frontier of $U\setminus T$ in
+$\R^m$ lies in that face. Indeed the near face has a neighborhood
+whose entire inward portion lies in $T$, and the other possible
+frontier points are on the far face. Hence $E_g\cap(U\setminus T)$
+is both open and closed in $E_g$ and misses $E_f$. It is empty.
+As $g(N)\subset T$, we conclude $U\setminus T\subset V$.
+\end{proof}
+
+\section{Control on a fixed cylinder}
+
+Put $P=N\times I$, $N_t=N\times\{t\}$ and let $\pi:P\to N$ be projection.
+We give $P\subset\R^m\times\R$ the sup metric $d$. The height of the
+lowest point of $g_j(N)$ in the original coordinates
+is $\mu_j=\min h_j>0$. Write $\mu=\mu_j$ and $\varepsilon=\varepsilon_j$.
+Change the height coordinate by
+\begin{equation}\label{eq:stretch}
+ \phi_j(u)=
+ \begin{cases}
+  (1-\varepsilon)u/\mu,&0\le u\le\mu,\\[2pt]
+  1-\varepsilon+\varepsilon(u-\mu)/(1-\mu),&\mu\le u\le1 .
+ \end{cases}
+\end{equation}
+Both slopes in \eqref{eq:stretch} are positive. The homeomorphism from $C(P)$ to
+$P$ sends $C(x,u)$ to $(x,\phi_j(u))$. Let $e=e_j=(p_j,k_j)$ be
+the new expression for $g_j$, so $k_j=\phi_j h_j$, and put $S=e(N)$.
+Let $A=A_j$ and $B=B_j$ be the images in these coordinates of
+$\cl U\setminus V_j$ and $\cl V_j\cap C(P)$, respectively.
+Lemma~\ref{lem:slab} puts the entire first set in $C(P)$ and the
+height-one face in $V_j$. Consequently
+\begin{equation}\label{eq:pieces}
+ P=A\cup B,\qquad A\cap B=S,\qquad
+ \partial A=N_0\sqcup S,\qquad \partial B=S\sqcup N_1 .
+\end{equation}
+The half-boxes along $S$ and the one-sided neighborhoods at the end
+faces show that these are compact manifolds with boundary. Both
+boundary components of $A$ have disjoint inward collars, whose widths
+may depend on $j$.
+
+Every height on $S$ belongs to $[1-\varepsilon,1)$. A vertical segment
+from $N_0$ to any point below this strip misses $S$ and hence stays
+on the exterior side of $g_j$. It follows that
+\begin{equation}\label{eq:strip}
+ B\subset N\times[1-\varepsilon,1],\qquad
+ \sigma_j:=\sup_{x\in N}d(e_j(x),(x,1))\longrightarrow0.
+\end{equation}
+A vertical interval may meet $S$ more than once. No monotonicity of
+the projection on $S$ is used.
+
+\subsection*{Small extensions}
+A fixed retraction onto $P$ is
+\[
+ R(w,u)=(\rho(w),\max(0,\min(1,u)))\qquad ((w,u)\in\mathcal C\times\R).
+\]
+Choose $t_0>0$ so the closed $t_0$-neighborhood of $P$ lies in this
+domain. For $0\le t\le t_0$ set
+\[
+ \omega(t)=\sup\{d(R(w),z):z\in P,\ \|w-z\|_\infty\le t\}.
+\]
+Compactness gives $\omega(t)\to0$ as $t\downarrow0$. If a continuous
+map from a closed subset of $P$ to $P$ moves points by at most
+$t\le t_0$, extend its displacement coordinatewise, add it to the
+identity on $P$, and apply $R$. This gives an exact extension moving
+points by at most $\omega(t)$.
+
+Apply this procedure twice for large $j$, using the following prescriptions
+on $S\cup N_0$ and $N_1\cup N_0$, respectively.
+\begin{equation}\label{eq:prescribe}
+ \begin{aligned}
+   F(e(x))&=(x,1), & F(x,0)&=(x,0),\\
+   s(x,1)&=e(x),   & s(x,0)&=(x,0).
+ \end{aligned}
+\end{equation}
+Both prescribed displacements have norm at most $\sigma_j$.
+The first prescription is continuous because $e$ is an embedding.
+Although it uses $e^{-1}$ on $S$, the extension estimate uses only
+$\sigma_j$. In particular we need no common modulus of continuity for
+the inverses $e_j^{-1}$. For the extended maps $F,s:P\to P$ put
+\[
+ \lambda=\lambda_j=\max\{\varepsilon_j,\sigma_j,\omega(\sigma_j)\}.
+\]
+Thus $\lambda_j\to0$ and each map moves points by at most $\lambda$.
+
+\begin{proposition}\label{prop:control}
+The region $A$ is connected. There are maps of pairs
+\[
+ a:(A,\partial A)\longrightarrow(P,\partial P),\qquad
+ b:(P,\partial P)\longrightarrow(A,\partial A)
+\]
+inverse on the boundaries, and homotopies $L:ab\simeq\id_P$ and
+$M:ba\simeq\id_A$ stationary on the respective boundaries, with the following bounds in $P$,
+\begin{equation}\label{eq:bounds}
+ \begin{aligned}
+ \diam L(z,I)&\le 2\omega(4\lambda) &&(z\in P),\\
+ \diam a(M(z,I))&\le 2\bigl(\omega(2\lambda)+3\lambda\bigr) &&(z\in A).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the closed decomposition in \eqref{eq:pieces} to set
+\[
+ r:P\longrightarrow A,\qquad
+ r(z)=
+ \begin{cases}
+ z,& z\in A,\\
+ e(\pi F(z)),&z\in B.
+ \end{cases}
+\]
+On $S$ the second expression returns $e(x)$ at $z=e(x)$ by
+\eqref{eq:prescribe}. Thus $r$ is a continuous retraction, and $A=r(P)$
+is connected. For $z\in B$ the horizontal displacement is at most
+$2\lambda$, by comparing $\pi e(\pi F(z))$ first with $\pi F(z)$ and
+then with $\pi z$. The change in height is at most $\varepsilon_j$
+by \eqref{eq:strip}. Hence $d(r(z),z)\le2\lambda$ on all of $P$.
+
+Take $a=F|_A$ and $b=rs$. Both fix $N_0$, while $a(e(x))=(x,1)$
+and $b(x,1)=e(x)$. On $P$, $ab=Frs$ has displacement at most
+$\lambda+2\lambda+\lambda=4\lambda$. For $4\lambda\le t_0$ set
+\[
+ L(z,t)=R\big((1-t)ab(z)+tz\big).
+\]
+This fixes $\partial P$ and its track stays within $\omega(4\lambda)$
+of $z$, proving the first estimate.
+
+On $A$, the map $sF$ agrees with the inclusion on $\partial A$ and
+moves points by at most $2\lambda$. First deform it to the inclusion
+\emph{in $P$}, then apply $r$. Explicitly,
+\[
+ W(z,t)=R\big((1-t)sF(z)+tz\big),\qquad M(z,t)=r(W(z,t)).
+\]
+The endpoints of $M$ are $rsF(z)=ba(z)$ and $r(z)=z$, and the boundary
+is stationary. Writing $w=W(z,t)$ gives
+\[
+ d(aM(z,t),z)\le
+ d(Fr(w),r(w))+d(r(w),w)+d(w,z)
+ \le \lambda+2\lambda+\omega(2\lambda).
+\]
+Taking two times gives the second estimate. The straight segments in
+these formulas lie in the domain of $R$. They need never lie in $A$.
+\end{proof}
+
+\section{Closing and cutting in dimension at least four}
+
+\subsection*{The approximation input}
+We use $\alpha$-approximation for closed manifolds.
+Fix a closed metric $m$-manifold $X$, $m\ge4$. For every $\eta>0$
+there exists $\delta>0$ with the following property. Suppose $Y$ is
+another closed $m$-manifold, $u:Y\to X$ has a homotopy inverse $v$,
+and $L':uv\simeq\id_X$, $M':vu\simeq\id_Y$ satisfy
+\begin{equation}\label{eq:approx}
+ \diam L'(x,I)<\delta,\qquad
+ \diam u(M'(y,I))<\delta\qquad (x\in X,\ y\in Y).
+\end{equation}
+Then there is a homeomorphism $H:Y\to X$ with
+$d_X(H(y),u(y))<\eta$ for all $y$.
+
+See Ferry~\cite[p.~1 and Theorem~1.5(i) with Remark~1.6(iii), p.~4]{Ferry}.
+For $m\ge5$ this is the theorem of Chapman and Ferry~\cite[p.~583]{CF}.
+In their language choose a target cover of mesh less than $\eta$ and
+take $\delta$ to be a Lebesgue number of the resulting control cover.
+The second condition in \eqref{eq:approx} means that each source track
+lies in one member of the pullback cover. All the maps and homotopies
+are proper by compactness.
+
+In dimension four the explicit extension is due to Ferry and
+Weinberger~\cite[Theorem~4, p.~407]{FW}. Their proof stabilizes by a
+circle and uses Quinn's five-dimensional thin $h$-cobordism
+theorem~\cite[Theorem~2.1.1, p.~505]{Quinn}. The approximation statement
+requires no hypothesis that the global fundamental group be good
+in the sense of four-dimensional surgery. In particular we impose no
+such condition on $\pi_1N$. The local group data in the more general
+controlled cobordism theorem of Freedman and Quinn
+\cite[Theorem~7.2A, p.~108]{FQ} play no role in our application.
+We make no assumption that the point inverses of $u$ are cell-like.
+The four-dimensional region itself will never be treated by an
+$h$-cobordism theorem.
+
+\subsection*{Closing the pairs}
+Attach $D=N\times[1,2]$ to $A=A_j$ by the identifications
+\[
+ (x,1)_D\sim e_j(x),\qquad (x,2)_D\sim(x,0)_A .
+\]
+Call the result $Y_j$. Gluing the same cylinder to $P$ by the usual
+end identifications gives
+\[
+                      X=N\times(\R/2\Z).
+\]
+These are closed connected topological $m$-manifolds. Indeed the
+identifications along compact boundaries give a closed equivalence
+relation on a compact Hausdorff space, the two collars at each seam
+give manifold charts, and a finite chart cover gives second
+countability. Connectedness follows from Proposition~\ref{prop:control}
+and the gluing. The target has the max product metric with the circle
+of circumference two, which restricts to $d$ on $P$.
+
+Extend $a$ and $b$ by the identity of $D$ to maps
+$\bar a:Y_j\to X$ and $\bar b:X\to Y_j$. The boundary values in
+\eqref{eq:prescribe} make both maps well defined at both seams.
+Since $L$ and $M$ are stationary on the boundaries, extending them by
+constant tracks on $D$ gives the required homotopies on the quotients.
+In particular \eqref{eq:bounds} gives \eqref{eq:approx} for
+\[
+ \delta_j=\max\{2\omega(4\lambda_j),\
+             2(\omega(2\lambda_j)+3\lambda_j)\}+\frac1{j+1}
+ \longrightarrow0 .
+\]
+The estimates depend on no metric on $Y_j$. Even if surjectivity is
+included in the definition, $\bar a$ is onto. It is a homotopy
+equivalence of closed connected manifolds, and a map missing a point
+cannot carry the mod-two fundamental class to a generator, as is seen
+by passing to local homology there \cite[Theorem~3.26]{Hatcher}.
+
+\subsection*{Fixing a band}
+In the common cylinder put
+\[
+             O=N\times(1,2),\qquad K=N\times[4/3,5/3].
+\]
+The deformation theorem of Edwards and Kirby
+\cite[Theorem~5.1(1), p.~70]{EK} gives a compact-open neighborhood of
+the inclusion $O\hookrightarrow X$ in which embeddings can be deformed
+through embeddings to agree with the inclusion on $K$. The deformation
+is fixed outside a compact neighborhood of $K$ in $O$. Their
+properness convention concerns preimages of the ambient boundary
+\cite[pp.~64--65]{EK}, so it is automatic here.
+
+Choose $\eta>0$ so that uniform $\eta$-closeness on $O$ suffices for
+membership in that neighborhood. Indeed a basic neighborhood uses
+only finitely many compact test sets, each a positive distance from
+the complement of its prescribed open set when that complement is
+nonempty. Now take $\delta=\delta(X,\eta)$ and choose $j$ with
+$\delta_j<\delta$. Approximation gives $H:Y_j\to X$ as above for
+$u=\bar a$. Since $\bar a|_O$ is inclusion, the deformation applies
+to $H|_O$.
+
+Paste the deformation to $H$ off $O$, obtaining maps $H_t:Y_j\to X$
+with $H_0=H$. Compact support in $O$ gives continuity across its
+frontier. Each $H_t$ is a local homeomorphism on $O$ by invariance of
+domain \cite[Theorem~2B.3]{Hatcher} and agrees with $H$ near the
+complement. Its image is open and compact, hence all of $X$.
+Each fiber is compact and discrete, hence finite. Choose disjoint
+local charts mapping homeomorphically around the points of a fiber.
+Intersect their image neighborhoods and remove the compact image
+of the rest of $Y_j$ outside these charts. The result is an evenly
+covered neighborhood, so $H_t$ is a covering.
+
+Choose a basepoint in $Y_j\setminus O$. The homotopy fixes its image,
+so $(H_t)_*$ on fundamental groups is surjective, as $H_*$ is.
+The covering is connected and has one sheet
+\cite[Proposition~1.32]{Hatcher}. This rules out overlap with the
+unchanged portion. In particular $H_1$ is a global homeomorphism
+fixing $K$ pointwise.
+
+\subsection*{Cutting}
+Deleting $\Int K$ now gives homeomorphic complements. In $X$ the
+complement is $N$ times the remaining closed arc. In $Y_j$ it is
+$A$ with an added product collar at each boundary. To absorb such
+a collar, use the attaching map to write it together with an existing
+inward collar as $\partial_i A\times[-1,1]$. Rescale the interval
+onto $[0,1]$ fixing $1$, and use the identity beyond the inward collar.
+The two rescalings have disjoint supports. Thus $A\cong P$, contrary
+to the counterexample. The control on $O$ is what allowed us to cut
+the two closed manifolds along the same band.
+\section{The low-dimensional products}
+
+We continue with a sufficiently large $j$, retaining the coordinates
+of \eqref{eq:pieces}. We first record how to recognize the desired
+component when a parallelism is obtained in the interior of $P$.
+
+\begin{lemma}\label{lem:component}
+Choose $0<\tau<1-\varepsilon_j$. The parametrizations of $N_\tau$
+and $S$ are homotopic in $N\times(0,1)$, and each induces an
+isomorphism on fundamental groups there and in $P$. If the two
+surfaces or curves bound an embedded copy of $N\times I$ in $P$,
+then $A\cong N\times I$.
+\end{lemma}
+
+\begin{proof}
+The homotopy is
+$(p_{j,t}(x),(1-t)\tau+t k_j(x))$, using \eqref{eq:little}.
+The assertions on fundamental groups follow by projection.
+Let $A_\tau=A\cap(N\times[\tau,1])$. Since the entire lower slab
+through height $\tau$ lies in $A$, pushing that slab up to $N_\tau$
+retracts $A$ onto $A_\tau$. Hence $A_\tau$ is connected.
+Its interior is connected as well, since paths can be pushed off
+the boundary using collars. Its boundary is exactly $N_\tau\sqcup S$.
+
+The interior of the proposed product is open by invariance of domain,
+lies in $\Int P$, and is relatively closed in
+$\Int P\setminus(N_\tau\cup S)$ by compactness of the product. Thus it
+is one component. It lies above $N_\tau$ since its closure meets $S$.
+The interior of $A_\tau$ is likewise a component and contains a full
+open strip immediately above $N_\tau$. The product interior meets
+this strip since its closure contains $N_\tau$. The components
+therefore coincide. Taking closures identifies the product with
+$A_\tau$. Reattaching the lower collar preserves its homeomorphism
+type by the rescaling above.
+\end{proof}
+
+\subsection*{Plane curves}
+For $m=2$, $N$ is a circle. Here is the Jordan annulus argument
+in the open cylinder $\Int P$. By Lemma~\ref{lem:component} the two
+curves represent the same generator of its fundamental group.
+Make them polygonal by applying Epstein's Theorem~A1
+\cite[p.~105]{Epstein} in disjoint open annular neighborhoods supplied
+by their bicollars. The ambient isotopies have compact support there
+and extend by the identity. The resulting two-sided disjoint
+piecewise linear circles cobound an embedded cylinder by
+\cite[Lemma~2.4, pp.~87--88]{Epstein}, since they represent the same
+nontrivial conjugacy class. Undo the isotopies and apply
+Lemma~\ref{lem:component}.
+
+\subsection*{Triangulating the cuts in dimension three}
+We explain how to pass to the PL category, even when the collar
+coordinates are merely topological. We use Moise's triangulation
+theorem in Hamilton's formulation
+\cite[Theorem~2, p.~64]{Hamilton}. Every topological
+three-manifold, including one with boundary, admits a PL structure,
+and any two such structures are related by a homeomorphism isotopic
+to the identity.
+
+Cut a compact three-manifold along the disjoint bicollared surfaces in
+question. Triangulate the resulting manifolds with boundary. Each
+gluing homeomorphism $h:F\to G$ of the boundary surfaces is isotopic
+to a PL homeomorphism. Indeed pull the product PL structure on
+$G\times I$ back by $h\times\id_I$ and compare it to the original
+product structure on $F\times I$ by Hamilton's uniqueness statement.
+Composing the resulting isotopy with $h\times\id_I$ and restricting
+to the bottom boundary gives the assertion, since the isotopy
+preserves each boundary component.
+
+For an isotopy $h_t$ from $h$ to the PL map $h_1$, change coordinates
+on a target collar by
+\[
+          (y,u)\longmapsto (h_{1-u}h^{-1}(y),u),\qquad 0\le u\le1 .
+\]
+This is the identity at the inner end of the collar and implements
+the changed gluing at $u=0$. Thus PL gluing, after subdivision, gives
+a homeomorphic pair with the specified surfaces as PL submanifolds.
+The argument applies to the two separate cuts used below.
+
+\subsection*{Spherical boundaries}
+Suppose $m=3$ and $N$ has genus zero. The nested balls
+$B_0=\cl U$ and $B_1=\cl V_j\subset\Int B_0$ are topological
+three-balls by Brown's generalized Schoenflies theorem
+\cite[Theorem~5]{BrownSphere}, applied in the one-point
+compactification. Both spheres are bicollared. For the classical
+polyhedral antecedent see Alexander~\cite{Alexander}.
+
+Here are details of the locally flat sphere annulus conclusion.
+Triangulate the pair $(B_0,B_1)$ by cutting along $\partial B_1$ as
+above. By PL uniqueness each $B_i$ admits a PL homeomorphism to a
+solid tetrahedron. In these two parametrizations the inclusion of
+$B_1$ in $B_0$ is PL. Take a small closed tetrahedron $T$ in the
+interior of a three-simplex of linearity inside $B_1$. It is a convex
+tetrahedron in both parametrizations. Each $B_i\setminus\Int T$
+is a product $S^2\times I$, by radial interpolation between the
+two boundaries from a point of $\Int T$. Indeed each ray meets each
+boundary once, at continuously varying positive distances.
+Now $B_0\setminus\Int T$ is the desired shell with the product
+$B_1\setminus\Int T$ added as a collar. Absorbing it proves the claim.
+
+\subsection*{Positive genus}
+Let $m=3$ and let $N$ have positive genus. Triangulate $P$ with
+$N_\tau$ and $S$ as PL surfaces by the preceding cutting argument.
+They are closed, connected, two-sided and disjoint in $\Int P$.
+Both are incompressible by Lemma~\ref{lem:component} and
+\cite[Lemma~1.1.3]{Waldhausen}, since neither is a sphere.
+
+The orientable manifold $P$ is irreducible. To see this, lift a
+locally flat sphere in its interior to
+$\widetilde N\times(0,1)\cong\R^3$. Indeed the surface group is infinite
+(its abelianization has rank twice the genus), so the universal
+cover of $N$ is a simply connected noncompact boundaryless surface,
+hence a plane \cite[Corollary~1.8]{Epstein}.
+The lifted sphere bounds a compact ball by
+\cite[Theorem~4]{BrownCollar}. Its distinct deck translates are disjoint
+as spheres, since the original sphere is simply connected and each
+lift projects homeomorphically. Two bounded balls with disjoint
+boundary spheres in $\R^3$ are disjoint or strictly nested, by separation.
+Nesting would give, after inversion if necessary, a deck transformation
+$\gamma$ taking the ball strictly into itself. All positive powers would
+then be distinct and meet the original compact ball, contradicting
+proper discontinuity. The ball therefore projects embedded.
+For a PL sphere the resulting ball is PL by uniqueness. This proves
+irreducibility in the compact cylinder too, since an interior sphere
+bounds its ball in the interior.
+
+Apply Waldhausen~\cite[Proposition~5.4, pp.~75--76]{Waldhausen}
+in $P$ to $F=N_\tau$ and $G=S$. For the initial covering in that
+proposition take the identity on $F$, and use the homotopy in
+Lemma~\ref{lem:component} to end in $G$. If a PL map is desired,
+simplicial approximation for the pair, relative to the initial face,
+keeps the terminal face in $G$. The proposition gives a parallel
+subsurface of $F$ whose boundary is in $F\cap G$. This boundary is
+empty. The nonempty subsurface is therefore open and closed in $F$,
+hence all of $F$. Its opposite face is likewise all of $G$. We thus
+obtain an embedded product between the two surfaces. This use of
+parallelism also covers the torus.
+
+Lemma~\ref{lem:component} identifies that product with the truncated
+region and restores the lower collar. We have now contradicted the
+choice of counterexamples in every dimension. This proves
+Theorem~\ref{thm:region}.
+
+\section*{Disclosure of AI Assistance and Verification Scope}
+Preparation of this manuscript involved OpenAI Codex and Google
+Antigravity. AI assistance included proof development, literature
+checks and drafting. There is no Lean 4 formalization of the proof.
+Build checks and numerical tests of the estimates do not certify the
+topological deductions. The human author takes full responsibility
+for the mathematics, citations and presentation.
+\begin{thebibliography}{99}
+
+\bibitem{Alexander}
+J.~W. Alexander,
+\href{https://doi.org/10.1073/pnas.10.1.6}{On the subdivision of
+3-space by a polyhedron},
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{10} (1924), 6--8.
+
+\bibitem{BrownSphere}
+M. Brown,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/brownsch.pdf}{A
+proof of the generalized Schoenflies theorem},
+\emph{Bull. Amer. Math. Soc.} \textbf{66} (1960), 74--76.
+
+\bibitem{BrownCollar}
+M. Brown,
+\href{https://doi.org/10.2307/1970177}{Locally flat imbeddings of
+topological manifolds},
+\emph{Ann. of Math.} (2) \textbf{75} (1962), 331--341.
+
+\bibitem{CF}
+T.~A. Chapman and S. Ferry,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/chapferr.pdf}{Approximating
+homotopy equivalences by homeomorphisms},
+\emph{Amer. J. Math.} \textbf{101} (1979), 583--607.
+
+\bibitem{DV}
+R.~J. Daverman and G.~A. Venema,
+\emph{\href{https://www.ams.org/bookpages/gsm-106}{Embeddings in
+Manifolds}}, Graduate Studies in Mathematics, vol.~106,
+American Mathematical Society, Providence, RI, 2009.
+
+\bibitem{EK}
+R.~D. Edwards and R.~C. Kirby,
+\href{https://annals.math.princeton.edu/1971/93-1/p03}{Deformations of
+spaces of imbeddings},
+\emph{Ann. of Math.} (2) \textbf{93} (1971), 63--88.
+
+\bibitem{Epstein}
+D.~B.~A. Epstein,
+\href{https://doi.org/10.1007/BF02392203}{Curves on 2-manifolds and isotopies},
+\emph{Acta Math.} \textbf{115} (1966), 83--107.
+
+\bibitem{Ferry}
+S.~C. Ferry,
+\emph{\href{https://sites.math.rutgers.edu/~sferry/ps/eps-delta.pdf}{Epsilon-Delta
+Surgery over $\Z$}}, author's manuscript based on a lecture in Trieste,
+June 2001, pp.~1, 4, 35.
+
+\bibitem{FW}
+S.~C. Ferry and S. Weinberger,
+\href{https://doi.org/10.1007/BF01232272}{Curvature, tangentiality, and
+controlled topology},
+\emph{Invent. Math.} \textbf{105} (1991), 401--414.
+
+\bibitem{FQ}
+M.~H. Freedman and F. Quinn,
+\emph{\href{https://press.princeton.edu/books/paperback/9780691602899/topology-of-4-manifolds}{Topology of 4-Manifolds}},
+Princeton Mathematical Series, vol.~39, Princeton University Press,
+Princeton, NJ, 1990.
+
+\bibitem{Hamilton}
+A.~J.~S. Hamilton,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/hamiltontri.pdf}{The
+triangulation of 3-manifolds},
+\emph{Quart. J. Math. Oxford} (2) \textbf{27} (1976), 63--70.
+
+\bibitem{Hatcher}
+A. Hatcher,
+\emph{\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Algebraic
+Topology}}, Cambridge University Press, Cambridge, 2002.
+
+\bibitem{Quinn}
+F. Quinn,
+\href{https://doi.org/10.4310/jdg/1214437139}{Ends of maps. III.
+Dimensions 4 and 5},
+\emph{J. Differential Geom.} \textbf{17} (1982), 503--521.
+
+\bibitem{MO}
+J. Samples,
+\href{https://mathoverflow.net/questions/500633}{Topological Isotopy
+Extension Theorem for Hypersurfaces},
+\emph{MathOverflow}, question 500633, 20 September 2025, Question~3.
+
+\bibitem{MSE}
+J. Samples,
+\href{https://math.stackexchange.com/questions/5097554}{Annulus Theorem
+for General Compact Hypersurfaces},
+\emph{Mathematics Stack Exchange}, question 5097554, 22 September 2025.
+
+\bibitem{Near}
+J. Samples,
+\href{https://math.stackexchange.com/questions/5098879}{If two Tame Embeddings
+$f,g:N\hookrightarrow\R^{n+1}$ of a Compact Hypersurface are near, are
+the Embeddings Topologically Equivalent?}
+\emph{Mathematics Stack Exchange}, question 5098879, 28 September 2025,
+with a comment by M. Kohan, 29 September 2025.
+
+\bibitem{Waldhausen}
+F. Waldhausen,
+\href{https://doi.org/10.2307/1970594}{On irreducible 3-manifolds which
+are sufficiently large},
+\emph{Ann. of Math.} (2) \textbf{87} (1968), 56--88.
+
+\end{thebibliography}
+\end{document}

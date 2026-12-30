@@ -1,0 +1,24 @@
+Python 3.14.8 | pypdf 6.20.1 | Tectonic 0.17.0
+SOURCE_DATE_EPOCH=1798588800
+tectonic --keep-logs -Z deterministic-mode manuscript.tex
+PASS  bibliography covered in both directions (17 unique)
+PASS  labels covered in both directions (12 unique)
+PASS  33621 source bytes, 0 non-ASCII bytes, standalone source
+PASS  exact rational height checks (16 profiles, 3088 samples)
+PASS  lambda=0.125  max diam L 0.011719322 <= 2  max diam aM 0.011719322 <= 1.75
+PASS  lambda=0.03125  max diam L 0.0029296896 <= 0.5  max diam aM 0.0029296896 <= 0.4375
+PASS  lambda=0.0078125  max diam L 0.00073242188 <= 0.125  max diam aM 0.00073242188 <= 0.109375
+PASS  lambda=0.001953125  max diam L 0.00018310547 <= 0.03125  max diam aM 0.00018310547 <= 0.02734375
+PASS  4352 pairs of sampled tracks, 17 times each, tolerance 2e-12
+Finite model checks are illustrative only. They do not verify the topology.
+PASS  9 PDF pages, metadata and disclosure, 18 external URLs
+PASS  TeX log, no warnings, bad boxes, missing glyphs or unresolved references
+SHA-256  manuscript.tex  5912e9ef1ee6c2f5fdfe1c836caa92e6c8ba32adadaa2fc9a21b609330e7a24f
+SHA-256  manuscript.pdf  0741251e2fb3d085ba03af9b0c2ce8fdb9e440b082b12c4a5a684b704f68cecc
+PASS  topological-hypersurface-product-homeomorphism-arxiv.tar.gz has only manuscript.tex at root
+PASS  fresh extraction and build, identical 128251 PDF bytes
+SHA-256  topological-hypersurface-product-homeomorphism-arxiv.tar.gz  e31082fdc0657bf5c60061241da8b3d66f83a3533c98b410aceeb3d80e1c9b6a
+PASS  topological-hypersurface-product-homeomorphism-arxiv.zip has only manuscript.tex at root
+PASS  fresh extraction and build, identical 128251 PDF bytes
+SHA-256  topological-hypersurface-product-homeomorphism-arxiv.zip  51f3d8a20d9ecb83eaa2f80d49e67ea162e1a59d3db25742a683053f2016c72d
+PASS  This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026), 9 pages, third pass clean
